@@ -1,0 +1,19 @@
+{
+  "properties": {
+    "displayName": "Deny Public IP Addresses on Workload NICs",
+    "policyType": "Custom",
+    "mode": "All",
+    "description": "Prevents direct public IP assignment on workload VMs; administrative access must use Azure Bastion.",
+    "policyRule": {
+      "if": {
+        "allOf": [
+          { "field": "type", "equals": "Microsoft.Network/networkInterfaces" },
+          { "field": "Microsoft.Network/networkInterfaces/ipconfigurations[*].publicIpAddress.id", "exists": "true" }
+        ]
+      },
+      "then": {
+        "effect": "deny"
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "properties": {
+    "displayName": "Restrict Deployments to Approved India and USA Regions",
+    "policyType": "Custom",
+    "mode": "Indexed",
+    "description": "Limits resource provisioning to approved India and USA regions from the HLD.",
+    "policyRule": {
+      "if": {
+        "not": {
+          "field": "location",
+          "in": ["centralindia", "southindia", "eastus", "eastus2", "global"]
+        }
+      },
+      "then": {
+        "effect": "deny"
+      }
+    }
+  }
+}

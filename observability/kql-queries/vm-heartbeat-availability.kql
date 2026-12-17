@@ -1,0 +1,6 @@
+// VM Availability & Heartbeat Gap Detection
+Heartbeat
+| summarize LastHeartbeat = max(TimeGenerated) by Computer, ResourceGroup, SubscriptionId
+| extend MinutesSinceLastHeartbeat = datetime_diff('minute', now(), LastHeartbeat)
+| where MinutesSinceLastHeartbeat > 5
+| order by MinutesSinceLastHeartbeat desc

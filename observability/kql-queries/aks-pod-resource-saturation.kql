@@ -1,0 +1,6 @@
+// AKS Container CPU & Memory Resource Saturation Check
+Perf
+| where ObjectName == "K8SContainer"
+| where CounterName in ("cpuUsageNanoCores", "memoryWorkingSetBytes")
+| summarize AvgValue = avg(CounterValue) by bin(TimeGenerated, 5m), Computer, InstanceName, CounterName
+| order by TimeGenerated desc

@@ -1,0 +1,28 @@
+{
+  "title": "AKS .NET Microservices & Azure Health Overview",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Pod CPU Usage (Cores)",
+      "targets": [
+        {
+          "expr": "sum(rate(container_cpu_usage_seconds_total{namespace!=\"kube-system\"}[5m])) by (pod)"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Pod Memory Working Set (Bytes)",
+      "targets": [
+        {
+          "expr": "sum(container_memory_working_set_bytes{namespace!=\"kube-system\"}) by (pod)"
+        }
+      ]
+    }
+  ]
+}

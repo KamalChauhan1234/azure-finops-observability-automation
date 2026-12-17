@@ -1,0 +1,8 @@
+// Custom Log Analytics Alert: Application Gateway Backend Probe Failures
+AzureDiagnostics
+| where ResourceProvider == "MICROSOFT.NETWORK"
+| where Category == "ApplicationGatewayAccessLog"
+| where httpStatus_d >= 500 or serverStatus_s == "502" or serverStatus_s == "503"
+| summarize FailureCount = count() by bin(TimeGenerated, 5m), Resource, host_s, requestUri_s, httpStatus_d
+| where FailureCount > 5
+| order by TimeGenerated desc

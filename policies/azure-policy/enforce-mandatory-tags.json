@@ -1,0 +1,20 @@
+{
+  "properties": {
+    "displayName": "Require Environment, Owner, and CostCenter Tags",
+    "policyType": "Custom",
+    "mode": "Indexed",
+    "description": "Enforces mandatory FinOps governance tags on Azure resources.",
+    "policyRule": {
+      "if": {
+        "anyOf": [
+          { "field": "tags['Environment']", "exists": "false" },
+          { "field": "tags['Owner']", "exists": "false" },
+          { "field": "tags['CostCenter']", "exists": "false" }
+        ]
+      },
+      "then": {
+        "effect": "deny"
+      }
+    }
+  }
+}

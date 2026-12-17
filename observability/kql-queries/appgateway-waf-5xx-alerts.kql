@@ -1,0 +1,7 @@
+// WAF Blocked Requests and 5xx Anomaly Detection
+AzureDiagnostics
+| where ResourceProvider == "MICROSOFT.NETWORK"
+| where Category == "ApplicationGatewayFirewallLog"
+| where action_s == "Blocked"
+| summarize BlockedRequests = count() by bin(TimeGenerated, 10m), ruleGroup_s, ruleId_s, clientIp_s
+| order by BlockedRequests desc
